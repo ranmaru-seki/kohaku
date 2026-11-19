@@ -1,0 +1,21 @@
+---
+import { nav, shop } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <a href="/" class="site-footer__logo">
+        <span style="font-size: 12px; letter-spacing: 0.2em">{shop.category}</span>
+        <span style="font-size: 24px; font-weight: 800; letter-spacing: 0.2em">{shop.name}</span>
+      </a>
+      <p>{shop.address}　営業 {shop.hours}／定休 {shop.closedShort}</p>
+    </div>
+    <div>
+      <nav class="site-footer__nav" aria-label="フッターメニュー">
+        <a href="/">トップ</a>
+        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+      <p>※本サイトはポートフォリオ用に制作した架空の店舗です。　© {shop.nameEn}</p>
+    </div>
+  </div>
+</footer>

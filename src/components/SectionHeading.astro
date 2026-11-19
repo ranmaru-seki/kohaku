@@ -1,0 +1,12 @@
+---
+interface Props {
+  en: string;
+  ja: string;
+  align?: 'center' | 'left';
+}
+const { en, ja, align = 'center' } = Astro.props;
+---
+<div class:list={['heading', { 'heading--left': align === 'left' }]}>
+  <p class="heading__en" aria-hidden="true">{en}</p>
+  <h2 class="heading__ja">{ja}</h2>
+</div>

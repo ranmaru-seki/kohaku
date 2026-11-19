@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Photo from '../../components/Photo.astro';
+import NextLinks from '../../components/NextLinks.astro';
+import { history, values } from '../../data/site';
+---
+<BaseLayout title="琥珀のあゆみ" description="昭和三十九年の創業から六十年。純喫茶 琥珀のあゆみと、変えずに守ってきたこと。">
+  <PageHero en="HISTORY" title="琥珀のあゆみ" mark="史" text="駅前の路地にひらいた八席の喫茶店は、三代にわたって同じ場所で珈琲を淹れつづけています。" />
+
+  <section class="container" style="padding-bottom: var(--section)">
+    <div style="height: 440px; margin-bottom: 72px"><Photo label="開店当時の店内" src="/images/history-sepia.webp" /></div>
+    <ol class="timeline">
+      {history.map((item) => (
+        <li class="timeline__item">
+          <p class="timeline__year">{item.year}<span class="timeline__era">{item.era}</span></p>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="red section has-watermark">
+    <span class="watermark" aria-hidden="true" style="left: -40px; top: -60px">守</span>
+    <div class="container">
+      <SectionHeading en="OUR WAY" ja="変えずに守ってきたこと" />
+      <div class="values">
+        {values.map((value, i) => (
+          <div class="value">
+            <p class="value__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="value__title">{value.title}</h3>
+            <p>{value.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <NextLinks />
+</BaseLayout>

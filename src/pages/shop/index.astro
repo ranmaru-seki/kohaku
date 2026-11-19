@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ShopInfo from '../../components/ShopInfo.astro';
+import NextLinks from '../../components/NextLinks.astro';
+import { shop } from '../../data/site';
+---
+<BaseLayout title="店舗情報" description={`純喫茶 琥珀の店舗情報。${shop.station}から${shop.walk}。営業時間 ${shop.hours}、定休日 ${shop.closedShort}。`}>
+  <PageHero en="SHOP" title="店舗情報" mark="店" text={`${shop.station}から${shop.walk}。朱色ののれんが目印です。`} />
+  <section class="container" style="padding-bottom: var(--section)">
+    <ShopInfo />
+  </section>
+  <NextLinks />
+</BaseLayout>

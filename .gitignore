@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# 動画の元素材（圧縮版は public/videos/ にある）
+/30549_1920x1080.mp4
+
+# 写真の元データ（サイトでは変換後の .webp を使う）
+/public/images/*.jpg
+/public/images/*.jpeg
+/public/images/*.png

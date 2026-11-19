@@ -1,0 +1,24 @@
+---
+interface Props {
+  en: string;
+  title: string;
+  /** 背景に透かす一文字 */
+  mark: string;
+  text?: string;
+}
+const { en, title, mark, text } = Astro.props;
+---
+<section class="page-hero has-watermark">
+  <span class="watermark" aria-hidden="true" style="right: -40px; top: -60px; color: rgba(42, 37, 34, 0.04)">{mark}</span>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/">トップ</a></li>
+        <li aria-current="page">{title}</li>
+      </ol>
+    </nav>
+    <p class="page-hero__en" aria-hidden="true">{en}</p>
+    <h1 class="page-hero__title">{title}</h1>
+    {text && <p class="page-hero__text">{text}</p>}
+  </div>
+</section>

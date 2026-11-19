@@ -1,0 +1,26 @@
+---
+import { shop } from '../data/site';
+import Photo from './Photo.astro';
+---
+<div class="shop">
+  <div class="shop__body">
+    <div class="shop__photo"><Photo label="店の外観" src="/images/exterior.webp" /></div>
+    <dl class="dl">
+      <dt>住所</dt><dd>〒000-0000 {shop.address}</dd>
+      <dt>アクセス</dt><dd>{shop.station}から{shop.walk}</dd>
+      <dt>営業時間</dt><dd>{shop.hours}（{shop.lastOrder}）<br />{shop.morning}</dd>
+      <dt>定休日</dt><dd>{shop.closed}</dd>
+      <dt>お席</dt><dd>{shop.seats}</dd>
+      <dt>電話</dt><dd>{shop.tel}</dd>
+    </dl>
+  </div>
+  <div class="shop__map">
+    <iframe
+      src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%A7%85&output=embed"
+      title="地図（Googleマップ）"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+  </div>
+</div>
