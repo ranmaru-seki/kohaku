@@ -23,24 +23,6 @@ import { shop, news, pickup } from '../data/site';
 
   <About />
 
-  <section class="red has-watermark" aria-labelledby="news-title">
-    <span class="watermark" aria-hidden="true" style="left: -40px; top: -80px">珈</span>
-    <div class="news">
-      <div class="news__head">
-        <p class="heading__en" style="font-size: 44px" aria-hidden="true">NEWS</p>
-        <h2 id="news-title" class="heading__ja">お知らせ</h2>
-      </div>
-      <ul class="news__list">
-        {news.map((item) => (
-          <li class="news__item">
-            <time class="news__date" datetime={item.date.replaceAll('.', '-')}>{item.date}</time>
-            <span>{item.title}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
   <section class="section has-watermark">
     <span class="watermark" aria-hidden="true" style="right: -60px; top: 40px">琲</span>
     <div class="container">
@@ -62,10 +44,11 @@ import { shop, news, pickup } from '../data/site';
     <div class="container section-more"><a href="/menu/" class="btn">お品書きをすべて見る</a></div>
   </section>
 
-  <section class="red section" aria-labelledby="story-title">
-    <div class="container story">
+  <!-- あゆみ：セピアの店先写真を全面に敷く -->
+  <section class="story" aria-labelledby="story-title">
+    <img class="story__bg" src="/images/story-sepia.webp" alt="" loading="lazy" decoding="async" />
+    <div class="container story__inner">
       <div class="story__body">
-        <div class="story__photo"><Photo label="創業当時の店先" src="/images/story-sepia.webp" /></div>
         <p class="story__text">創業から六十年。ネルの布で一杯ずつ淹れる珈琲と、木のカウンターは、三代にわたって受け継いできました。変えないことを、いちばん大切にしています。</p>
         <a href="/history/" class="btn btn--line">琥珀のあゆみ</a>
       </div>
@@ -73,6 +56,24 @@ import { shop, news, pickup } from '../data/site';
         <h2 id="story-title" class="story__title vertical">六十年、<br />同じ一杯を。</h2>
         <p class="story__en vertical" aria-hidden="true">HISTORY</p>
       </div>
+    </div>
+  </section>
+
+  <section class="red has-watermark" aria-labelledby="news-title">
+    <span class="watermark" aria-hidden="true" style="left: -40px; top: -80px">珈</span>
+    <div class="news">
+      <div class="news__head">
+        <p class="heading__en" style="font-size: 44px" aria-hidden="true">NEWS</p>
+        <h2 id="news-title" class="heading__ja">お知らせ</h2>
+      </div>
+      <ul class="news__list">
+        {news.map((item) => (
+          <li class="news__item">
+            <time class="news__date" datetime={item.date.replaceAll('.', '-')}>{item.date}</time>
+            <span>{item.title}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
