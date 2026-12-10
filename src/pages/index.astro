@@ -45,20 +45,21 @@ import { shop, news, pickup } from '../data/site';
     <span class="watermark" aria-hidden="true" style="right: -60px; top: 40px">琲</span>
     <div class="container">
       <SectionHeading en="MENU" ja="お品書き" />
-      <div class="pickup">
-        {pickup.map((item) => (
-          <article class="pickup__card">
-            <div class="pickup__photo">
-              <Photo label={item.name} src={item.src} />
-              <h3 class="pickup__tag">{item.name}</h3>
-            </div>
+    </div>
+    <!-- 写真は画面幅いっぱい。ホバー（SP は常時）で品名・説明・値段を表示 -->
+    <div class="pickup">
+      {pickup.map((item) => (
+        <a href="/menu/" class="pickup__card">
+          <Photo label={item.name} src={item.src} />
+          <div class="pickup__info">
+            <h3 class="pickup__name">{item.name}</h3>
             <p class="pickup__note">{item.note}</p>
             <p class="pickup__price">{item.price}</p>
-          </article>
-        ))}
-      </div>
-      <div class="section-more"><a href="/menu/" class="btn">お品書きをすべて見る</a></div>
+          </div>
+        </a>
+      ))}
     </div>
+    <div class="container section-more"><a href="/menu/" class="btn">お品書きをすべて見る</a></div>
   </section>
 
   <section class="red section" aria-labelledby="story-title">
