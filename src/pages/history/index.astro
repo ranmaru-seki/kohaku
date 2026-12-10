@@ -4,33 +4,55 @@ import PageHero from '../../components/PageHero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import Photo from '../../components/Photo.astro';
 import NextLinks from '../../components/NextLinks.astro';
+import HistoryIllust from '../../components/HistoryIllust.astro';
 import { history, values } from '../../data/site';
+
+// 年表の各年に添える線画（history の並びと同じ順）
+const yearIllusts = ['shop', 'counter', 'jelly', 'hand', 'noren'] as const;
+// 守ってきたことの線画（values の並びと同じ順）
+const valueIllusts = ['cloth', 'beans', 'chair'] as const;
 ---
 <BaseLayout title="琥珀のあゆみ" description="昭和三十九年の創業から六十年。純喫茶 琥珀のあゆみと、変えずに守ってきたこと。">
   <PageHero en="HISTORY" title="琥珀のあゆみ" mark="史" text="駅前の路地にひらいた八席の喫茶店は、三代にわたって同じ場所で珈琲を淹れつづけています。" />
 
-  <section class="container" style="padding-bottom: var(--section)">
-    <div style="height: 440px; margin-bottom: 72px"><Photo label="開店当時の店内" src="/images/history-sepia.webp" /></div>
-    <ol class="timeline">
-      {history.map((item) => (
-        <li class="timeline__item">
-          <p class="timeline__year">{item.year}<span class="timeline__era">{item.era}</span></p>
-          <p>{item.text}</p>
-        </li>
-      ))}
-    </ol>
+  <div class="container">
+    <div class="history-photo"><Photo label="開店当時の店内" src="/images/history-sepia.webp" /></div>
+  </div>
+
+  <!-- 年表：ネルから落ちた一滴が朱の線になり、年代をたどって最後にカップへ注がれる -->
+  <section class="flow" aria-labelledby="flow-title">
+    <h2 id="flow-title" class="sr-only">年表</h2>
+    <div class="flow__inner">
+      <HistoryIllust name="nel" class="flow__nel" />
+      <div class="flow__track" aria-hidden="true"><span class="flow__line"></span></div>
+      <ol class="flow__list">
+        {history.map((item, i) => (
+          <li class:list={['flow__item', i % 2 === 0 ? 'flow__item--art-left' : 'flow__item--art-right']}>
+            <span class="flow__dot" aria-hidden="true"></span>
+            <div class="flow__art"><HistoryIllust name={yearIllusts[i] ?? 'shop'} /></div>
+            <div class="flow__body">
+              <p class="flow__year">{item.year}<span class="flow__era">{item.era}</span></p>
+              <p class="flow__text">{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <HistoryIllust name="cup" class="flow__cup" />
+    </div>
   </section>
 
-  <section class="red section has-watermark">
+  <section class="red section has-watermark ourway">
     <span class="watermark" aria-hidden="true" style="left: -40px; top: -60px">守</span>
     <div class="container">
       <SectionHeading en="OUR WAY" ja="変えずに守ってきたこと" />
-      <div class="values">
+      <div class="ourway__list">
         {values.map((value, i) => (
-          <div class="value">
-            <p class="value__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
-            <h3 class="value__title">{value.title}</h3>
-            <p>{value.text}</p>
+          <div class="ourway__item">
+            <HistoryIllust name={valueIllusts[i] ?? 'cloth'} class="ourway__art" />
+            <div class="ourway__body">
+              <h3 class="ourway__title vertical">{value.title}</h3>
+              <p class="ourway__text">{value.text}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -39,3 +61,52 @@ import { history, values } from '../../data/site';
 
   <NextLinks />
 </BaseLayout>
+
+<script>
+  // 朱の線はスクロール量に合わせて伸ばす。線の先（画面の 60% の高さ）が届いた年から順に描く
+  const flow = document.querySelector<HTMLElement>('.flow');
+  const ourway = document.querySelector<HTMLElement>('.ourway');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (flow && !reduce && 'IntersectionObserver' in window) {
+    const track = flow.querySelector<HTMLElement>('.flow__track')!;
+    const items = [...flow.querySelectorAll<HTMLElement>('.flow__item')];
+    const nel = flow.querySelector<HTMLElement>('.flow__nel')!;
+    const cup = flow.querySelector<HTMLElement>('.flow__cup')!;
+    flow.classList.add('is-ready');
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const tip = window.innerHeight * 0.6;
+      const r = track.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (tip - r.top) / r.height));
+      flow.style.setProperty('--p', p.toFixed(4));
+      if (nel.getBoundingClientRect().top < window.innerHeight * 0.85) nel.classList.add('is-drawn');
+      items.forEach((item) => {
+        const dot = item.querySelector<HTMLElement>('.flow__dot')!;
+        if (dot.getBoundingClientRect().top < tip) item.classList.add('is-on');
+      });
+      if (cup.getBoundingClientRect().top < window.innerHeight * 0.9) cup.classList.add('is-shown');
+      if (p >= 0.999) cup.classList.add('is-shown', 'is-drawn');
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  if (ourway && !reduce && 'IntersectionObserver' in window) {
+    ourway.classList.add('is-ready');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        ourway.classList.add('is-drawn');
+        io.disconnect();
+      });
+    }, { threshold: 0.3 });
+    io.observe(ourway.querySelector('.ourway__list')!);
+  }
+</script>

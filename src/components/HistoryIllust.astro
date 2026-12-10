@@ -1,0 +1,154 @@
+---
+// HISTORY ページの朱の線画。トップの About と同じく、path に pathLength="1" をつけて線を描く
+interface Props {
+  name: 'shop' | 'counter' | 'jelly' | 'hand' | 'noren' | 'nel' | 'cup' | 'cloth' | 'beans' | 'chair';
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+---
+{name === 'shop' && (
+  <svg class:list={['hillust', className]} viewBox="0 0 200 150" aria-hidden="true">
+    <path pathLength="1" d="M10 138 L190 138" />
+    <path pathLength="1" d="M40 138 L40 62 L160 62 L160 138" />
+    <path pathLength="1" d="M28 62 L100 30 L172 62 Z" />
+    <path pathLength="1" d="M48 54 L152 54" />
+    <rect pathLength="1" x="76" y="36" width="48" height="14" />
+    <path pathLength="1" d="M88 43 L96 43 M104 43 L112 43" />
+    <path pathLength="1" d="M86 138 L86 84 L114 84 L114 138 M100 84 L100 138" />
+    <path pathLength="1" d="M90 92 L96 92 L96 112 L90 112 Z M104 92 L110 92 L110 112 L104 112 Z" />
+    <rect pathLength="1" x="50" y="80" width="26" height="26" />
+    <path pathLength="1" d="M63 80 L63 106 M50 87 C56 93 60 93 63 87" />
+    <path pathLength="1" d="M136 70 L136 80" />
+    <ellipse pathLength="1" cx="136" cy="90" rx="7" ry="10" />
+    <path pathLength="1" d="M129 90 L143 90" />
+    <path pathLength="1" d="M146 138 L148 126 L156 126 L158 138" />
+    <path pathLength="1" d="M152 126 C148 118 144 118 146 112 M152 126 C156 118 160 118 158 112" />
+  </svg>
+)}
+
+{name === 'counter' && (
+  <svg class:list={['hillust', className]} viewBox="0 0 200 150" aria-hidden="true">
+    <path pathLength="1" d="M60 2 L60 20 M50 30 C50 20 70 20 70 30 Z" />
+    <path pathLength="1" d="M140 2 L140 20 M130 30 C130 20 150 20 150 30 Z" />
+    <path pathLength="1" d="M14 70 L186 70 L186 77 L14 77 Z" />
+    <path pathLength="1" d="M22 77 L22 108 L178 108 L178 77" />
+    <path pathLength="1" d="M30 88 C70 85 110 91 170 87 M30 99 C80 96 120 102 170 98" />
+    <path pathLength="1" d="M34 52 L36 62 L46 62 L48 52 Z M30 62 L52 62" />
+    <path pathLength="1" d="M94 54 L94 62 L106 62 L106 54 M96 54 C96 49 104 49 104 54" />
+    <circle pathLength="1" cx="150" cy="44" r="8" />
+    <path pathLength="1" d="M150 36 L150 28 M150 52 L150 56 M144 56 L156 56 L154 62 L146 62 Z" />
+    <ellipse pathLength="1" cx="50" cy="114" rx="12" ry="3" />
+    <path pathLength="1" d="M42 116 L39 146 M58 116 L61 146" />
+    <ellipse pathLength="1" cx="100" cy="114" rx="12" ry="3" />
+    <path pathLength="1" d="M92 116 L89 146 M108 116 L111 146" />
+    <ellipse pathLength="1" cx="150" cy="114" rx="12" ry="3" />
+    <path pathLength="1" d="M142 116 L139 146 M158 116 L161 146" />
+  </svg>
+)}
+
+{name === 'jelly' && (
+  <svg class:list={['hillust', className]} viewBox="0 0 200 150" aria-hidden="true">
+    <path pathLength="1" d="M70 60 C70 44 86 40 92 46 C96 34 112 34 114 46 C124 42 132 50 130 60" />
+    <path pathLength="1" d="M62 60 L138 60 L128 112 C126 118 74 118 72 112 Z" />
+    <path pathLength="1" d="M76 90 L90 86 L94 100 L80 104 Z" />
+    <path pathLength="1" d="M98 82 L112 86 L108 100 L94 96 Z" />
+    <path pathLength="1" d="M114 92 L124 90 L122 104 L112 106 Z" />
+    <path pathLength="1" d="M100 117 L100 131" />
+    <ellipse pathLength="1" cx="100" cy="134" rx="22" ry="4" />
+    <ellipse pathLength="1" cx="152" cy="66" rx="6" ry="10" transform="rotate(-24 152 66)" />
+    <path pathLength="1" d="M156 76 L178 130" />
+  </svg>
+)}
+
+{name === 'hand' && (
+  <svg class:list={['hillust', className]} viewBox="0 0 200 150" aria-hidden="true">
+    <path pathLength="1" d="M196 12 C182 8 170 14 168 24 L196 30" />
+    <path pathLength="1" d="M168 24 L132 34 L126 40" />
+    <path pathLength="1" d="M126 40 C120 46 112 48 104 50" />
+    <ellipse pathLength="1" cx="100" cy="54" rx="26" ry="6" />
+    <path pathLength="1" d="M74 54 C76 78 88 94 100 98 C112 94 124 78 126 54" />
+    <path pathLength="1" d="M74 54 L46 60" />
+    <path pathLength="1" d="M20 50 C30 46 44 50 46 58 C48 66 42 72 34 72 L20 72" />
+    <path pathLength="1" d="M34 58 L44 60 M32 65 L44 66" />
+    <path pathLength="1" d="M20 46 L20 76 M6 48 L20 46 M6 76 L20 76" />
+    <path pathLength="1" d="M100 98 L100 104" />
+    <path pathLength="1" d="M70 114 C70 106 130 106 130 114 L134 140 C134 146 66 146 66 140 Z" />
+    <path pathLength="1" d="M133 120 C150 120 150 138 132 138" />
+  </svg>
+)}
+
+{name === 'noren' && (
+  <svg class:list={['hillust', className]} viewBox="0 0 200 150" aria-hidden="true">
+    <path pathLength="1" d="M20 146 L180 146" />
+    <path pathLength="1" d="M40 146 L40 16 L160 16 L160 146" />
+    <path pathLength="1" d="M28 22 L172 22" />
+    <circle pathLength="1" cx="26" cy="22" r="3" />
+    <circle pathLength="1" cx="174" cy="22" r="3" />
+    <path pathLength="1" d="M46 24 L46 98 L78 98 L78 24" />
+    <path pathLength="1" d="M84 24 L84 98 L116 98 L116 24" />
+    <path pathLength="1" d="M122 24 L122 98 L154 98 L154 24" />
+    <text class="hillust__text" x="100" y="50" text-anchor="middle">六</text>
+    <text class="hillust__text" x="100" y="70" text-anchor="middle">十</text>
+    <text class="hillust__text" x="100" y="90" text-anchor="middle">年</text>
+  </svg>
+)}
+
+{name === 'nel' && (
+  <svg class:list={['hillust', className]} viewBox="0 0 120 120" aria-hidden="true">
+    <path pathLength="1" d="M6 28 L36 38" />
+    <ellipse pathLength="1" cx="60" cy="40" rx="26" ry="6" />
+    <path pathLength="1" d="M34 40 C36 64 48 82 60 88 C72 82 84 64 86 40" />
+    <path pathLength="1" d="M44 64 C52 68 68 68 76 64" />
+    <path pathLength="1" d="M60 88 L60 96" />
+    <path class="hillust__drop" pathLength="1" d="M60 102 C56 108 56 114 60 114 C64 114 64 108 60 102 Z" />
+  </svg>
+)}
+
+{name === 'cup' && (
+  <svg class:list={['hillust', className]} viewBox="0 0 160 130" aria-hidden="true">
+    <ellipse pathLength="1" cx="80" cy="120" rx="64" ry="9" />
+    <ellipse pathLength="1" cx="80" cy="118" rx="34" ry="5" />
+    <path pathLength="1" d="M46 64 C48 94 60 110 80 112 C100 110 112 94 114 64" />
+    <ellipse pathLength="1" cx="80" cy="64" rx="34" ry="7" />
+    <path pathLength="1" d="M113 72 C134 70 136 96 108 96" />
+    <ellipse class="hillust__surface" pathLength="1" cx="80" cy="67" rx="26" ry="4" />
+    <path class="hillust__steam" pathLength="1" d="M56 46 C48 36 62 32 54 20" />
+    <path class="hillust__steam" pathLength="1" d="M106 46 C98 36 112 32 104 20" />
+  </svg>
+)}
+
+{name === 'cloth' && (
+  <svg class:list={['hillust', className]} viewBox="0 0 140 110" aria-hidden="true">
+    <path pathLength="1" d="M18 34 L98 24 L122 74 L40 86 Z" />
+    <path pathLength="1" d="M58 29 L82 79" />
+    <path pathLength="1" d="M26 42 L31 41 M38 40 L43 39 M50 38 L55 37 M66 36 L71 35 M80 34 L85 33" />
+    <path pathLength="1" d="M48 82 L53 81 M62 80 L67 79 M78 78 L83 77 M94 76 L99 75" />
+    <ellipse pathLength="1" cx="108" cy="22" rx="18" ry="5" />
+    <path pathLength="1" d="M90 22 L70 14" />
+  </svg>
+)}
+
+{name === 'beans' && (
+  <svg class:list={['hillust', className]} viewBox="0 0 140 110" aria-hidden="true">
+    <path pathLength="1" d="M34 30 L94 30 L100 98 L28 98 Z" />
+    <path pathLength="1" d="M34 30 L40 16 L88 16 L94 30 M40 16 L46 30 M88 16 L82 30" />
+    <rect pathLength="1" x="46" y="52" width="36" height="22" />
+    <path pathLength="1" d="M54 60 L74 60 M54 66 L68 66" />
+    <ellipse pathLength="1" cx="114" cy="92" rx="6" ry="8" transform="rotate(-20 114 92)" />
+    <path pathLength="1" d="M112 85 C117 90 110 94 116 99" />
+    <ellipse pathLength="1" cx="128" cy="98" rx="5" ry="7" transform="rotate(30 128 98)" />
+    <path pathLength="1" d="M131 92 C125 97 132 100 126 104" />
+  </svg>
+)}
+
+{name === 'chair' && (
+  <svg class:list={['hillust', className]} viewBox="0 0 140 110" aria-hidden="true">
+    <path pathLength="1" d="M44 60 L44 18 C44 4 96 4 96 18 L96 60" />
+    <path pathLength="1" d="M56 58 L56 20 M70 58 L70 14 M84 58 L84 20" />
+    <ellipse pathLength="1" cx="70" cy="62" rx="34" ry="8" />
+    <path pathLength="1" d="M40 66 L34 104 M100 66 L106 104 M58 70 L56 104 M82 70 L84 104" />
+    <path pathLength="1" d="M37 88 C60 94 80 94 103 88" />
+    <path pathLength="1" d="M62 30 L80 30 L80 42 L62 42 Z" />
+    <path pathLength="1" d="M65 33 L69 39 M69 33 L65 39 M73 33 L77 39 M77 33 L73 39" />
+  </svg>
+)}

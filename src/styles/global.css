@@ -251,14 +251,64 @@ ul, ol { padding: 0; list-style: none; }
 .menu-row__note { margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.8; }
 
 /* あゆみ（年表） */
-.timeline { max-width: 880px; margin: 0 auto; }
-.timeline__item { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding-block: 32px; border-bottom: 1px solid var(--line); }
-.timeline__year { font-family: var(--font-en); font-size: 40px; line-height: 1.2; color: var(--accent); }
-.timeline__era { display: block; font-family: var(--font); font-size: 13px; color: var(--muted); letter-spacing: 0.15em; }
-.values { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px; }
-.value { display: flex; flex-direction: column; gap: 16px; }
-.value__num { font-family: var(--font-en); font-size: 40px; line-height: 1; }
-.value__title { font-size: 22px; font-weight: 600; letter-spacing: 0.1em; }
+/* ---------- あゆみ：年表（ネル → 朱の線 → カップ） ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.history-photo { height: 440px; }
+.hillust { display: block; height: auto; fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.hillust__text { fill: var(--accent); stroke: none; font-family: var(--font); font-size: 15px; font-weight: 600; }
+.hillust__drop { fill: var(--accent); stroke: none; }
+
+.flow { padding-block: 72px var(--section); }
+.flow__inner { --line-x: 50%; --track-top: 108px; --track-bottom: 59px; position: relative; max-width: 1040px; margin: 0 auto; padding-inline: var(--gutter); }
+.flow__nel { width: 110px; margin: 0 auto; }
+.flow__cup { width: 150px; margin: 0 auto; }
+.flow__track { position: absolute; left: var(--line-x); top: var(--track-top); bottom: var(--track-bottom); width: 2px; transform: translateX(-50%); background: var(--line); }
+.flow__line { position: absolute; inset: 0; background: var(--accent); transform-origin: top; transform: scaleY(var(--p, 1)); }
+.flow__list { position: relative; margin: 40px 0 48px; padding: 0; list-style: none; }
+.flow__item { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); align-items: center; padding-block: 56px; }
+.flow__dot { grid-column: 2; grid-row: 1; justify-self: center; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 7px var(--bg); }
+.flow__art { grid-row: 1; }
+.flow__art .hillust { width: 220px; }
+.flow__body { grid-row: 1; }
+.flow__item--art-left .flow__art { grid-column: 1; justify-self: end; }
+.flow__item--art-left .flow__body { grid-column: 3; }
+.flow__item--art-right .flow__art { grid-column: 3; justify-self: start; }
+.flow__item--art-right .flow__body { grid-column: 1; text-align: right; }
+.flow__item--art-right .flow__text { margin-left: auto; }
+.flow__year { font-family: var(--font-en); font-size: 52px; font-weight: 500; line-height: 1.1; color: var(--accent); }
+.flow__era { display: block; margin-top: 6px; font-family: var(--font); font-size: 13px; letter-spacing: 0.15em; color: var(--muted); }
+.flow__text { max-width: 22em; margin-top: 16px; }
+
+/* JS が動くときだけ、最初は隠しておいて順に描く（動きを減らす設定・JS なしでは全部表示） */
+.flow.is-ready .flow__dot { transform: scale(0); transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.flow.is-ready .flow__item.is-on .flow__dot { transform: scale(1); }
+.flow.is-ready .flow__art .hillust > *,
+.flow.is-ready .flow__nel > :not(.hillust__drop),
+.flow.is-ready .flow__cup > * { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+.flow.is-ready .flow__item.is-on .flow__art .hillust > * { animation: about-draw 1.4s cubic-bezier(0.55, 0.1, 0.3, 1) 0.15s forwards; }
+.flow.is-ready .hillust__text { opacity: 0; transition: opacity 1s ease 1s; }
+.flow.is-ready .flow__item.is-on .hillust__text { opacity: 1; }
+.flow.is-ready .flow__body { opacity: 0; transform: translateY(16px); transition: opacity 0.9s ease 0.35s, transform 0.9s ease 0.35s; }
+.flow.is-ready .flow__item.is-on .flow__body { opacity: 1; transform: none; }
+.flow.is-ready .flow__nel.is-drawn > :not(.hillust__drop) { animation: about-draw 1.4s cubic-bezier(0.55, 0.1, 0.3, 1) forwards; }
+.flow.is-ready .hillust__drop { opacity: 0; }
+.flow.is-ready .flow__nel.is-drawn .hillust__drop { animation: drop-fall 0.9s ease-in 1.3s forwards; }
+.flow.is-ready .flow__cup.is-shown > :not(.hillust__surface):not(.hillust__steam) { animation: about-draw 1.4s cubic-bezier(0.55, 0.1, 0.3, 1) forwards; }
+.flow.is-ready .flow__cup.is-drawn .hillust__surface { animation: about-draw 1s ease 0.1s forwards; }
+.flow.is-ready .flow__cup.is-drawn .hillust__steam { animation: about-draw 2.2s ease 0.7s forwards; }
+@keyframes drop-fall { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- あゆみ：変えずに守ってきたこと ---------- */
+.ourway__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; }
+.ourway__item { display: flex; flex-direction: column; align-items: center; gap: 36px; }
+.ourway__art.hillust { width: 150px; stroke: currentColor; }
+.ourway__body { display: flex; flex-direction: row-reverse; justify-content: center; align-items: flex-start; gap: 28px; }
+.ourway__title { font-size: 24px; font-weight: 600; letter-spacing: 0.25em; line-height: 1.5; }
+.ourway__text { max-width: 11em; font-size: 15px; line-height: 2.1; }
+.ourway.is-ready .ourway__art > * { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+.ourway.is-drawn .ourway__art > * { animation: about-draw 1.6s cubic-bezier(0.55, 0.1, 0.3, 1) forwards; }
+.ourway.is-drawn .ourway__item:nth-child(2) .ourway__art > * { animation-delay: 0.3s; }
+.ourway.is-drawn .ourway__item:nth-child(3) .ourway__art > * { animation-delay: 0.6s; }
 
 /* ページ下の回遊 */
 .next-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
@@ -284,6 +334,10 @@ ul, ol { padding: 0; list-style: none; }
   .watermark { font-size: 380px; }
   .story__title { font-size: 40px; }
   .menu-book { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .flow__art .hillust { width: 180px; }
+  .flow__year { font-size: 44px; }
+  .ourway__list { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; gap: 72px; }
+  .ourway__item { flex-direction: row; justify-content: center; gap: 48px; }
   .menu-book__label { top: 28px; right: 28px; font-size: 28px; }
 }
 @media (max-width: 599px) {
@@ -309,7 +363,22 @@ ul, ol { padding: 0; list-style: none; }
   .menu-sec__title { font-size: 24px; }
   .menu-row__line { font-size: 16px; }
   .menu-row__price { font-size: 18px; }
-  .timeline__item { grid-template-columns: 1fr; gap: 8px; }
+  .history-photo { height: 280px; }
+  .flow { padding-top: 48px; }
+  .flow__inner { --line-x: 48px; --track-top: 78px; --track-bottom: 38px; }
+  .flow__nel { width: 80px; margin-left: calc(var(--line-x) - var(--gutter) - 40px); }
+  .flow__cup { width: 96px; margin-left: calc(var(--line-x) - var(--gutter) - 48px); }
+  .flow__list { margin: 24px 0 32px; }
+  .flow__item { grid-template-columns: 56px minmax(0, 1fr); align-items: start; row-gap: 16px; padding-block: 36px; }
+  .flow__dot { grid-column: 1; grid-row: 1 / span 2; align-self: start; margin-top: 8px; }
+  .flow__item--art-left .flow__art, .flow__item--art-right .flow__art { grid-column: 2; grid-row: 1; justify-self: start; }
+  .flow__item--art-left .flow__body, .flow__item--art-right .flow__body { grid-column: 2; grid-row: 2; text-align: left; }
+  .flow__item--art-right .flow__text { margin-left: 0; }
+  .flow__art .hillust { width: 150px; }
+  .flow__year { font-size: 38px; }
+  .ourway__item { flex-direction: column; gap: 28px; }
+  .ourway__body { gap: 20px; }
+  .ourway__title { font-size: 21px; }
   .dl { grid-template-columns: 80px 1fr; }
 }
 
