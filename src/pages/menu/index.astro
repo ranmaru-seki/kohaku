@@ -70,6 +70,14 @@ const sections = [
 </BaseLayout>
 
 <script>
+  // ヘッダーの実際の高さ（SP は2段になる）に合わせて、タブと写真の固定位置をそろえる
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (header) {
+    const sync = () => document.documentElement.style.setProperty('--menu-head', `${header.offsetHeight}px`);
+    sync();
+    new ResizeObserver(sync).observe(header);
+  }
+
   // 画面の中ほどに来たカテゴリを「いま読んでいるところ」にして、写真とタブを切り替える
   const secs = document.querySelectorAll<HTMLElement>('.menu-sec');
   const setActive = (id: string) => {
