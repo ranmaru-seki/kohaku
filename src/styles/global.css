@@ -138,16 +138,15 @@ ul, ol { padding: 0; list-style: none; }
 .section-more { text-align: center; margin-top: 56px; }
 /* トップのお品書き：あゆみの写真との間を広めにとる */
 .section--pickup { padding-bottom: calc(var(--section) * 1.6); }
-.seal {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 100px; height: 100px; border-radius: 18px;
-  background: var(--accent); color: #fff; text-decoration: none;
-  font-size: 15px; font-weight: 600; letter-spacing: 0.25em; line-height: 1.6;
-  /* 外側の細い朱の線（印の縁）。角丸に沿わせるため box-shadow で描く */
-  box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--accent);
-  transition: transform 0.35s ease, background 0.35s ease;
+.line-link { display: inline-flex; align-items: center; gap: 20px; padding-block: 8px; color: var(--text); text-decoration: none; font-size: 24px; font-weight: 600; letter-spacing: 0.2em; line-height: 1.5; transition: color 0.4s ease; }
+.line-link__bar { display: block; width: 64px; height: 1px; background: var(--accent); transition: width 0.5s ease; }
+.line-link:hover, .line-link:focus-visible { color: var(--accent); }
+.line-link:hover .line-link__bar, .line-link:focus-visible .line-link__bar { width: 120px; }
+.line-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+@media (max-width: 599px) {
+  .line-link { gap: 14px; font-size: 19px; letter-spacing: 0.15em; }
+  .line-link__bar { width: 44px; }
 }
-.seal:hover, .seal:focus-visible { color: #fff; background: var(--accent-dark); transform: rotate(-4deg); }
 .seal:focus-visible { outline: 2px solid var(--ink); outline-offset: 10px; }
 
 /* ---------- あゆみ（トップの朱帯） ---------- */
