@@ -141,7 +141,7 @@ ul, ol { padding: 0; list-style: none; }
 .story { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: min(92vh, 780px); color: #f3eadf; background: #3a2d24; }
 .story__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* 文字が乗る下側と右側だけ暗くして、写真の雰囲気は残す */
-.story::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30, 22, 18, 0.15) 30%, rgba(30, 22, 18, 0.72) 100%), linear-gradient(270deg, rgba(30, 22, 18, 0.45) 0%, rgba(30, 22, 18, 0) 45%); }
+.story::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30, 22, 18, 0.12) 15%, rgba(30, 22, 18, 0.5) 55%, rgba(30, 22, 18, 0.8) 100%), linear-gradient(270deg, rgba(30, 22, 18, 0.45) 0%, rgba(30, 22, 18, 0) 45%); }
 .story__inner { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; padding-block: var(--section); }
 .story__body { display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
 .story__text { max-width: 26em; line-height: 2.2; text-shadow: 0 1px 12px rgba(20, 14, 10, 0.5); }
