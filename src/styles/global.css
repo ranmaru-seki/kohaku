@@ -268,7 +268,7 @@ ul, ol { padding: 0; list-style: none; }
 .flow__item { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); align-items: center; padding-block: 56px; }
 .flow__dot { grid-column: 2; grid-row: 1; justify-self: center; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 7px var(--bg); }
 .flow__art { grid-row: 1; }
-.flow__art .hillust { width: 220px; }
+.flow__art .hillust { width: 240px; }
 .flow__body { grid-row: 1; }
 .flow__item--art-left .flow__art { grid-column: 1; justify-self: end; }
 .flow__item--art-left .flow__body { grid-column: 3; }
@@ -277,7 +277,7 @@ ul, ol { padding: 0; list-style: none; }
 .flow__item--art-right .flow__text { margin-left: auto; }
 .flow__year { font-family: var(--font-en); font-size: 52px; font-weight: 500; line-height: 1.1; color: var(--accent); }
 .flow__era { display: block; margin-top: 6px; font-family: var(--font); font-size: 13px; letter-spacing: 0.15em; color: var(--muted); }
-.flow__text { max-width: 22em; margin-top: 16px; }
+.flow__text { max-width: 25em; margin-top: 16px; word-break: auto-phrase; }
 
 /* JS が動くときだけ、最初は隠しておいて順に描く（動きを減らす設定・JS なしでは全部表示） */
 .flow.is-ready .flow__dot { transform: scale(0); transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
@@ -304,7 +304,7 @@ ul, ol { padding: 0; list-style: none; }
 .ourway__art.hillust { width: 150px; stroke: currentColor; }
 .ourway__body { display: flex; flex-direction: row-reverse; justify-content: center; align-items: flex-start; gap: 28px; }
 .ourway__title { font-size: 24px; font-weight: 600; letter-spacing: 0.25em; line-height: 1.5; }
-.ourway__text { max-width: 11em; font-size: 15px; line-height: 2.1; }
+.ourway__text { max-width: 11em; font-size: 15px; line-height: 2.1; word-break: auto-phrase; }
 .ourway.is-ready .ourway__art > * { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
 .ourway.is-drawn .ourway__art > * { animation: about-draw 1.6s cubic-bezier(0.55, 0.1, 0.3, 1) forwards; }
 .ourway.is-drawn .ourway__item:nth-child(2) .ourway__art > * { animation-delay: 0.3s; }
