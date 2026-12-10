@@ -1,45 +1,90 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import Photo from '../../components/Photo.astro';
 import NextLinks from '../../components/NextLinks.astro';
 import { menu, morning, shop } from '../../data/site';
+
+// 左の写真・上のタブ・右の品書きで、同じ並び・同じ id を使う
+const sections = [
+  { id: 'morning', title: morning.title, photo: '/images/pickup-sando.webp' },
+  ...menu.map((g) => ({ id: g.en.toLowerCase().replace(/\s+/g, '-'), title: g.title, photo: g.photo })),
+];
 ---
 <BaseLayout title="お品書き" description="純喫茶 琥珀のお品書き。ネルドリップの珈琲、玉子サンドやナポリタンの軽食、自家製プリンと珈琲ゼリー。">
   <PageHero en="MENU" title="お品書き" mark="品" text={`価格はすべて税込です。ご注文は${shop.lastOrder.replace('L.O. ', '')}まで。`} />
 
-  <section class="container" style="padding-bottom: var(--section)">
-    <div class="red morning">
-      <div>
-        <h2 class="morning__title">{morning.title}</h2>
-        <p>{morning.text}</p>
-      </div>
-      <p class="morning__time">{morning.time}</p>
+  <nav class="menu-tabs" aria-label="お品書きの種類">
+    <ul>
+      {sections.map((s, i) => (
+        <li><a href={`#${s.id}`} data-tab={s.id} aria-current={i === 0 ? 'true' : undefined}>{s.title}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="menu-book">
+    <!-- PC・iPad：左に固定。読んでいるカテゴリに合わせて写真が入れ替わる -->
+    <div class="menu-book__photos" aria-hidden="true">
+      {sections.map((s, i) => (
+        <figure class="menu-book__photo" data-photo={s.id} data-active={i === 0 ? 'true' : undefined}>
+          <img src={s.photo} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          <span class="menu-book__label vertical">{s.title}</span>
+        </figure>
+      ))}
     </div>
 
-    {menu.map((group) => (
-      <div class="menu-group">
-        <div class="menu-group__head">
-          <h2 class="menu-group__title">{group.title}</h2>
-          <p class="menu-group__en" aria-hidden="true">{group.en}</p>
-        </div>
-        <div class="menu-group__photo"><Photo label={group.title} src={group.photo} /></div>
-        <div class="menu-group__list">
-          <p class="menu-group__lead">{group.lead}</p>
+    <div class="menu-book__list">
+      <section class="menu-sec" id="morning" aria-labelledby="morning-title">
+        <img class="menu-sec__photo" src={sections[0].photo} alt="" loading="lazy" decoding="async" />
+        <h2 id="morning-title" class="menu-sec__title">{morning.title}</h2>
+        <p class="menu-sec__lead">{morning.text}</p>
+        <ul>
+          <li class="menu-row">
+            <p class="menu-row__line"><span>お時間</span><span class="menu-row__dots" aria-hidden="true"></span><span class="menu-row__price">{morning.time}</span></p>
+          </li>
+        </ul>
+      </section>
+
+      {menu.map((group, gi) => (
+        <section class="menu-sec" id={sections[gi + 1].id} aria-labelledby={`${sections[gi + 1].id}-title`}>
+          <img class="menu-sec__photo" src={group.photo} alt="" loading="lazy" decoding="async" />
+          <h2 id={`${sections[gi + 1].id}-title`} class="menu-sec__title">{group.title}</h2>
+          <p class="menu-sec__lead">{group.lead}</p>
           <ul>
             {group.items.map((item) => (
-              <li class="menu-item">
-                <span>
-                  {item.name}
-                  {item.note && <span class="menu-item__note">{item.note}</span>}
-                </span>
-                <span class="menu-item__price">{item.price}</span>
+              <li class="menu-row">
+                <p class="menu-row__line">
+                  <span>{item.name}</span>
+                  <span class="menu-row__dots" aria-hidden="true"></span>
+                  <span class="menu-row__price">{item.price}</span>
+                </p>
+                {item.note && <p class="menu-row__note">{item.note}</p>}
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-    ))}
-  </section>
+        </section>
+      ))}
+    </div>
+  </div>
+
   <NextLinks />
 </BaseLayout>
+
+<script>
+  // 画面の中ほどに来たカテゴリを「いま読んでいるところ」にして、写真とタブを切り替える
+  const secs = document.querySelectorAll<HTMLElement>('.menu-sec');
+  const setActive = (id: string) => {
+    document.querySelectorAll<HTMLElement>('[data-photo]').forEach((el) => {
+      if (el.dataset.photo === id) el.dataset.active = 'true';
+      else delete el.dataset.active;
+    });
+    document.querySelectorAll<HTMLAnchorElement>('[data-tab]').forEach((a) => {
+      if (a.dataset.tab === id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && setActive((e.target as HTMLElement).id)),
+    { rootMargin: '-45% 0px -54% 0px' },
+  );
+  secs.forEach((s) => io.observe(s));
+</script>

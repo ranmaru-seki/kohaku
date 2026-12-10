@@ -212,20 +212,32 @@ ul, ol { padding: 0; list-style: none; }
 .page-hero__text { margin: 32px auto 0; max-width: 34em; }
 
 /* お品書き */
-.menu-group { display: flex; flex-wrap: wrap; gap: 48px; padding-block: 72px; border-top: 1px solid var(--line); }
-.menu-group:first-child { border-top: 0; padding-top: 0; }
-.menu-group__head { flex: 0 0 auto; display: flex; flex-direction: row-reverse; gap: 16px; align-items: flex-start; }
-.menu-group__title { writing-mode: vertical-rl; background: var(--accent); color: #fff; padding: 24px 12px; font-size: 22px; font-weight: 600; letter-spacing: 0.4em; line-height: 1.4; }
-.menu-group__en { writing-mode: vertical-rl; font-family: var(--font-en); font-size: 14px; letter-spacing: 0.3em; color: var(--muted); }
-.menu-group__photo { flex: 1 1 300px; min-width: 0; height: 320px; }
-.menu-group__list { flex: 2 1 420px; }
-.menu-group__lead { color: var(--text-sub); margin-bottom: 16px; }
-.menu-item { display: flex; justify-content: space-between; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
-.menu-item__price { white-space: nowrap; font-weight: 600; }
-.menu-item__note { display: block; font-size: 13px; color: var(--muted); line-height: 1.7; }
-.morning { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding: 40px 48px; }
-.morning__title { font-size: 26px; font-weight: 600; letter-spacing: 0.2em; }
-.morning__time { font-family: var(--font-en); font-size: 20px; letter-spacing: 0.1em; }
+/* お品書き：上にタブ、左に写真（固定）、右に品書き */
+.menu-tabs { --tabs-h: 56px; position: sticky; top: var(--header-h); z-index: 5; background: var(--bg); border-block: 1px solid var(--line); }
+.menu-tabs ul { display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.menu-tabs a { display: flex; align-items: center; height: var(--tabs-h); padding: 0 28px; color: var(--text-sub); text-decoration: none; font-size: 15px; letter-spacing: 0.2em; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.3s, border-color 0.3s; }
+.menu-tabs a:hover { color: var(--accent); }
+.menu-tabs a[aria-current='true'] { color: var(--accent); border-bottom-color: var(--accent); }
+.menu-book { --sticky-top: calc(var(--header-h) + 57px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.menu-book__photos { position: sticky; top: var(--sticky-top); height: calc(100vh - var(--sticky-top)); background: #3a2d24; overflow: hidden; }
+.menu-book__photo { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.2s ease; }
+.menu-book__photo[data-active] { opacity: 1; }
+.menu-book__photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 6s ease-out; }
+.menu-book__photo[data-active] img { transform: scale(1); }
+.menu-book__photo::after { content: ''; position: absolute; inset: 0 0 auto auto; width: 40%; height: 60%; background: linear-gradient(225deg, rgba(30, 22, 18, 0.45), rgba(30, 22, 18, 0) 70%); }
+.menu-book__label { position: absolute; z-index: 1; top: 40px; right: 40px; color: #fff; font-size: 34px; font-weight: 600; letter-spacing: 0.4em; line-height: 1.4; text-shadow: 0 2px 16px rgba(20, 14, 10, 0.4); }
+.menu-book__list { padding: 0 clamp(32px, 6vw, 96px) var(--section); }
+.menu-sec { max-width: 560px; padding-top: 88px; scroll-margin-top: var(--sticky-top); }
+.menu-sec + .menu-sec { margin-top: 32px; }
+.menu-sec__photo { display: none; }
+.menu-sec__title { font-size: 28px; font-weight: 600; letter-spacing: 0.3em; line-height: 1.5; }
+.menu-sec__lead { margin: 12px 0 28px; color: var(--text-sub); font-size: 15px; }
+.menu-sec ul { margin: 0; padding: 0; list-style: none; }
+.menu-row { padding-block: 14px; }
+.menu-row__line { display: flex; align-items: baseline; gap: 12px; font-size: 17px; letter-spacing: 0.08em; line-height: 1.7; }
+.menu-row__dots { flex: 1; min-width: 24px; border-bottom: 2px dotted #c4b9ac; transform: translateY(-5px); }
+.menu-row__price { white-space: nowrap; font-family: var(--font-en); font-size: 20px; font-weight: 600; letter-spacing: 0.06em; font-variant-numeric: lining-nums; }
+.menu-row__note { margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.8; }
 
 /* あゆみ（年表） */
 .timeline { max-width: 880px; margin: 0 auto; }
@@ -260,6 +272,8 @@ ul, ol { padding: 0; list-style: none; }
   :root { --section: 96px; }
   .watermark { font-size: 380px; }
   .story__title { font-size: 40px; }
+  .menu-book { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .menu-book__label { top: 28px; right: 28px; font-size: 28px; }
 }
 @media (max-width: 599px) {
   :root { --gutter: 20px; --section: 72px; --header-h: 104px; }
@@ -275,8 +289,15 @@ ul, ol { padding: 0; list-style: none; }
   .story__inner { flex-direction: column-reverse; align-items: stretch; gap: 40px; }
   .story__head { align-self: flex-end; }
   .story__title { font-size: 32px; }
-  .menu-group { gap: 32px; padding-block: 56px; }
-  .morning { padding: 32px 24px; }
+  .menu-tabs a { padding: 0 12px; font-size: 14px; letter-spacing: 0.12em; }
+  .menu-book { display: block; }
+  .menu-book__photos { display: none; }
+  .menu-book__list { padding: 0 var(--gutter) var(--section); }
+  .menu-sec { max-width: none; padding-top: 56px; }
+  .menu-sec__photo { display: block; width: calc(100% + var(--gutter) * 2); max-width: none; margin: 0 calc(var(--gutter) * -1) 28px; aspect-ratio: 16 / 10; object-fit: cover; }
+  .menu-sec__title { font-size: 24px; }
+  .menu-row__line { font-size: 16px; }
+  .menu-row__price { font-size: 18px; }
   .timeline__item { grid-template-columns: 1fr; gap: 8px; }
   .dl { grid-template-columns: 80px 1fr; }
 }
