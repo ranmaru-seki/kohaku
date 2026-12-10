@@ -3,8 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import Photo from '../../components/Photo.astro';
-import NextLinks from '../../components/NextLinks.astro';
 import HistoryIllust from '../../components/HistoryIllust.astro';
+import Phrases from '../../components/Phrases.astro';
 import { history, values } from '../../data/site';
 
 // 年表の各年に添える線画（history の並びと同じ順）
@@ -13,7 +13,7 @@ const yearIllusts = ['shop', 'counter', 'jelly', 'hand', 'noren'] as const;
 const valueIllusts = ['cloth', 'beans', 'chair'] as const;
 ---
 <BaseLayout title="琥珀のあゆみ" description="昭和三十九年の創業から六十年。純喫茶 琥珀のあゆみと、変えずに守ってきたこと。">
-  <PageHero en="HISTORY" title="琥珀のあゆみ" mark="史" text="駅前の路地にひらいた八席の喫茶店は、三代にわたって同じ場所で珈琲を淹れつづけています。" />
+  <PageHero en="HISTORY" title="琥珀のあゆみ" mark="史" text="昭和三十九年、|駅前の路地に|八席だけでひらいた喫茶店は、|いまも同じ場所で、|ネルの布を使って|一杯ずつ珈琲を淹れています。|初代から二代目、|そして三代目へ。|変わらない味と、|少しずつ変わってきたお店の|六十年をたどります。" />
 
   <!-- 開店当時の店内：画面の横いっぱいに -->
   <div class="history-photo"><Photo label="開店当時の店内" src="/images/history-sepia.webp" /></div>
@@ -31,7 +31,7 @@ const valueIllusts = ['cloth', 'beans', 'chair'] as const;
             <div class="flow__art"><HistoryIllust name={yearIllusts[i] ?? 'shop'} /></div>
             <div class="flow__body">
               <p class="flow__year">{item.year}<span class="flow__era">{item.era}</span></p>
-              <p class="flow__text">{item.text}</p>
+              <p class="flow__text"><Phrases text={item.text} /></p>
             </div>
           </li>
         ))}
@@ -50,15 +50,13 @@ const valueIllusts = ['cloth', 'beans', 'chair'] as const;
             <HistoryIllust name={valueIllusts[i] ?? 'cloth'} class="ourway__art" />
             <div class="ourway__body">
               <h3 class="ourway__title vertical">{value.title}</h3>
-              <p class="ourway__text">{value.text}</p>
+              <p class="ourway__text"><Phrases text={value.text} /></p>
             </div>
           </div>
         ))}
       </div>
     </div>
   </section>
-
-  <NextLinks />
 </BaseLayout>
 
 <script>

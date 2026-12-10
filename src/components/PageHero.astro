@@ -1,4 +1,5 @@
 ---
+import Phrases from './Phrases.astro';
 interface Props {
   en: string;
   title: string;
@@ -19,6 +20,6 @@ const { en, title, mark, text } = Astro.props;
     </nav>
     <p class="page-hero__en" aria-hidden="true">{en}</p>
     <h1 class="page-hero__title">{title}</h1>
-    {text && <p class="page-hero__text">{text}</p>}
+    {text && <p class="page-hero__text"><Phrases text={text} /></p>}
   </div>
 </section>

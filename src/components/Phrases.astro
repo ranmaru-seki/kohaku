@@ -1,0 +1,14 @@
+---
+// 日本語の文章を「、」「。」の後ろでだけ改行させる。
+// 句読点ごとのかたまりを inline-block にするので、単語の途中で折り返さない（Safari でも効く）。
+// 長いかたまりの中で切りたい位置があれば「|」を入れる（表示はされない）。
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const chunks = text
+  .split('|')
+  .flatMap((part) => part.match(/[^、。！？]+[、。！？]*/g) ?? [part])
+  .filter((c) => c.length > 0);
+---
+{chunks.map((c) => <span class="phrase">{c}</span>)}

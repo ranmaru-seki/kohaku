@@ -4,6 +4,7 @@ import Photo from '../components/Photo.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ShopInfo from '../components/ShopInfo.astro';
 import About from '../components/About.astro';
+import Phrases from '../components/Phrases.astro';
 import { shop, news, pickup } from '../data/site';
 ---
 <BaseLayout description="昭和三十九年創業、ネルドリップで一杯ずつ淹れる純喫茶「琥珀」。自家製プリンと珈琲ゼリー、玉子サンド。〇〇駅西口から徒歩4分。">
@@ -35,7 +36,7 @@ import { shop, news, pickup } from '../data/site';
           <Photo label={item.name} src={item.src} />
           <div class="pickup__info">
             <h3 class="pickup__name">{item.name}</h3>
-            <p class="pickup__note">{item.note}</p>
+            <p class="pickup__note"><Phrases text={item.note} /></p>
             <p class="pickup__price">{item.price}</p>
           </div>
         </a>
@@ -50,7 +51,7 @@ import { shop, news, pickup } from '../data/site';
     <img class="story__bg" src="/images/story-sepia.webp" alt="" loading="lazy" decoding="async" />
     <div class="container story__inner">
       <div class="story__body">
-        <p class="story__text">創業から六十年。ネルの布で一杯ずつ淹れる珈琲と、木のカウンターは、三代にわたって受け継いできました。変えないことを、いちばん大切にしています。</p>
+        <p class="story__text"><Phrases text="創業から六十年。|ネルの布で|一杯ずつ淹れる珈琲と、|木のカウンターは、|三代にわたって|受け継いできました。|変えないことを、|いちばん大切にしています。" /></p>
         <a href="/history/" class="btn btn--line">琥珀のあゆみ</a>
       </div>
       <div class="story__head">

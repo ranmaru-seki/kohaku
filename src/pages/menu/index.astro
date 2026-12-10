@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import NextLinks from '../../components/NextLinks.astro';
+import Phrases from '../../components/Phrases.astro';
 import { menu, morning, shop } from '../../data/site';
 
 // 左の写真・上のタブ・右の品書きで、同じ並び・同じ id を使う
@@ -36,7 +36,7 @@ const sections = [
       <section class="menu-sec" id="morning" aria-labelledby="morning-title">
         <img class="menu-sec__photo" src={sections[0].photo} alt="" loading="lazy" decoding="async" />
         <h2 id="morning-title" class="menu-sec__title">{morning.title}</h2>
-        <p class="menu-sec__lead">{morning.text}</p>
+        <p class="menu-sec__lead"><Phrases text={morning.text} /></p>
         <ul>
           <li class="menu-row">
             <p class="menu-row__line"><span>お時間</span><span class="menu-row__dots" aria-hidden="true"></span><span class="menu-row__price">{morning.time}</span></p>
@@ -48,7 +48,7 @@ const sections = [
         <section class="menu-sec" id={sections[gi + 1].id} aria-labelledby={`${sections[gi + 1].id}-title`}>
           <img class="menu-sec__photo" src={group.photo} alt="" loading="lazy" decoding="async" />
           <h2 id={`${sections[gi + 1].id}-title`} class="menu-sec__title">{group.title}</h2>
-          <p class="menu-sec__lead">{group.lead}</p>
+          <p class="menu-sec__lead"><Phrases text={group.lead} /></p>
           <ul>
             {group.items.map((item) => (
               <li class="menu-row">
@@ -65,8 +65,6 @@ const sections = [
       ))}
     </div>
   </div>
-
-  <NextLinks />
 </BaseLayout>
 
 <script>
