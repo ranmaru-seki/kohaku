@@ -147,7 +147,6 @@ ul, ol { padding: 0; list-style: none; }
   .line-link { gap: 14px; font-size: 19px; letter-spacing: 0.15em; }
   .line-link__bar { width: 44px; }
 }
-.seal:focus-visible { outline: 2px solid var(--ink); outline-offset: 10px; }
 
 /* ---------- あゆみ（トップの朱帯） ---------- */
 .story { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: min(92vh, 780px); color: #f3eadf; background: #3a2d24; }
