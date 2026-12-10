@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ShopInfo from '../components/ShopInfo.astro';
+import About from '../components/About.astro';
 import { shop, news, pickup } from '../data/site';
 ---
 <BaseLayout description="昭和三十九年創業、ネルドリップで一杯ずつ淹れる純喫茶「琥珀」。自家製プリンと珈琲ゼリー、玉子サンド。〇〇駅西口から徒歩4分。">
@@ -19,6 +20,8 @@ import { shop, news, pickup } from '../data/site';
       <p class="hero__sub vertical">{shop.founded}　ネルドリップの店</p>
     </div>
   </section>
+
+  <About />
 
   <section class="red has-watermark" aria-labelledby="news-title">
     <span class="watermark" aria-hidden="true" style="left: -40px; top: -80px">珈</span>
