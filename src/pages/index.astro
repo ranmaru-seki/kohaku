@@ -23,7 +23,7 @@ import { shop, news, pickup } from '../data/site';
 
   <About />
 
-  <section class="section has-watermark">
+  <section class="section section--pickup has-watermark">
     <span class="watermark" aria-hidden="true" style="right: -60px; top: 40px">琲</span>
     <div class="container">
       <SectionHeading en="MENU" ja="お品書き" />
@@ -41,7 +41,8 @@ import { shop, news, pickup } from '../data/site';
         </a>
       ))}
     </div>
-    <div class="container section-more"><a href="/menu/" class="btn">お品書きをすべて見る</a></div>
+    <!-- 朱の角印（落款）に見立てたボタン -->
+    <div class="container section-more"><a href="/menu/" class="seal"><span class="vertical">すべての<br />お品書き</span></a></div>
   </section>
 
   <!-- あゆみ：セピアの店先写真を全面に敷く -->
