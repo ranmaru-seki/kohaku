@@ -331,29 +331,17 @@ ul, ol { padding: 0; list-style: none; }
 .site-footer__logo { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
 .site-footer__nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 8px; }
 
-/* ---------- よくあるご質問（店舗情報ページ） ---------- */
-.faq { padding-bottom: var(--section); }
-.faq__list { max-width: 760px; margin: 0 auto; border-top: 1px solid var(--line); }
-.faq__item { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
-.faq__q { display: flex; align-items: center; gap: 18px; padding: 24px 4px; list-style: none; cursor: pointer; font-size: 17px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.7; }
-.faq__q::-webkit-details-marker { display: none; }
-.faq__q:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.faq__qtext { flex: 1; transition: color 0.3s; }
-.faq__q:hover .faq__qtext, .faq__item[open] .faq__qtext { color: var(--accent); }
-/* 判子：問は朱で塗り、答は線だけ */
-.faq__mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: 0; }
-.faq__mark--a { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-/* ＋／−：開くと縦線が回って−になる */
-.faq__icon { position: relative; flex: none; width: 16px; height: 16px; }
-.faq__icon::before, .faq__icon::after { content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: var(--accent); transition: transform 0.4s ease; }
-.faq__icon::after { transform: rotate(90deg); }
-.faq__item[open] .faq__icon::after { transform: rotate(0deg); }
-.faq__a { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 24px; padding: 24px 28px; background: var(--paper); }
-.faq__a p { padding-top: 2px; font-size: 15px; line-height: 2.1; }
-/* 開くときに答えが下へ伸びる（対応ブラウザのみ。非対応でも開け閉めはできる） */
-.faq__item::details-content { block-size: 0; overflow: hidden; transition: block-size 0.4s ease, content-visibility 0.4s allow-discrete; }
-.faq__item[open]::details-content { block-size: auto; }
-@media (prefers-reduced-motion: reduce) { .faq__item::details-content { transition: none; } }
+/* ---------- よくあるご質問（トップ）：喫茶の伝票 ---------- */
+.faq.section { padding-bottom: 0; } /* すぐ下の店舗情報の余白とつなげる */
+.faq__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1040px; margin: 0 auto; padding: 0; list-style: none; }
+.faq__slip { position: relative; padding: 30px 34px 32px; background: var(--paper); border-top: 2px dotted #c4b9ac; }
+/* 切り取り線の両端に、伝票の切り込みのような半円 */
+.faq__slip::before, .faq__slip::after { content: ''; position: absolute; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); }
+.faq__slip::before { left: -6px; }
+.faq__slip::after { right: -6px; }
+.faq__no { position: absolute; top: 12px; right: 16px; font-family: var(--font-en); font-size: 13px; letter-spacing: 0.1em; color: var(--muted); }
+.faq__q { margin-bottom: 12px; padding-right: 3em; font-size: 17px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.7; color: var(--accent); }
+.faq__a { font-size: 15px; line-height: 2.1; }
 
 /* Googleマップ（地図の位置は ShopInfo.astro の iframe の q= を変える） */
 .shop__map iframe { display: block; width: 100%; height: 100%; min-height: inherit; border: 0; }
@@ -410,9 +398,9 @@ ul, ol { padding: 0; list-style: none; }
   .ourway__item { flex-direction: column; gap: 28px; }
   .ourway__body { gap: 20px; }
   .ourway__title { font-size: 21px; }
-  .faq__q { gap: 14px; padding: 20px 2px; font-size: 16px; letter-spacing: 0.04em; }
-  .faq__mark { width: 28px; height: 28px; font-size: 14px; }
-  .faq__a { gap: 14px; padding: 20px 18px; }
+  .faq__list { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .faq__slip { padding: 26px 22px 26px; }
+  .faq__q { font-size: 16px; letter-spacing: 0.04em; }
   .dl { grid-template-columns: 80px 1fr; }
 }
 

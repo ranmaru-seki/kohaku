@@ -1,27 +1,21 @@
 ---
-// よくあるご質問。HTML 標準の details/summary で開け閉めする（キーボード・読み上げにそのまま対応）
-// 質問の頭に朱の「問」、答えの頭に線だけの「答」の印をつける
+// よくあるご質問（トップ）。喫茶の伝票に見立てた白い紙を2列に並べ、答えは最初から見せる
+// 上の点線は伝票の切り取り線、右上の No. は伝票番号のイメージ
 import SectionHeading from './SectionHeading.astro';
 import Phrases from './Phrases.astro';
 import { faq } from '../data/site';
 ---
-<section class="faq">
+<section class="faq section" aria-label="よくあるご質問">
   <div class="container">
     <SectionHeading en="Q&A" ja="よくあるご質問" />
-    <div class="faq__list">
-      {faq.map((item) => (
-        <details class="faq__item">
-          <summary class="faq__q">
-            <span class="faq__mark" aria-hidden="true">問</span>
-            <span class="faq__qtext">{item.q}</span>
-            <span class="faq__icon" aria-hidden="true"></span>
-          </summary>
-          <div class="faq__a">
-            <span class="faq__mark faq__mark--a" aria-hidden="true">答</span>
-            <p><Phrases text={item.a} /></p>
-          </div>
-        </details>
+    <ul class="faq__list">
+      {faq.map((item, i) => (
+        <li class="faq__slip">
+          <span class="faq__no" aria-hidden="true">No.{i + 1}</span>
+          <h3 class="faq__q">{item.q}</h3>
+          <p class="faq__a"><Phrases text={item.a} /></p>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
