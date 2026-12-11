@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import ShopInfo from '../../components/ShopInfo.astro';
+import Faq from '../../components/Faq.astro';
 import { shop } from '../../data/site';
 ---
 <BaseLayout title="店舗情報" description={`純喫茶 琥珀の店舗情報。${shop.station}から${shop.walk}。営業時間 ${shop.hours}、定休日 ${shop.closedShort}。`}>
@@ -9,4 +10,5 @@ import { shop } from '../../data/site';
   <section class="container" style="padding-bottom: var(--section)">
     <ShopInfo />
   </section>
+  <Faq />
 </BaseLayout>

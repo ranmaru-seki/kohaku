@@ -1,0 +1,27 @@
+---
+// よくあるご質問。HTML 標準の details/summary で開け閉めする（キーボード・読み上げにそのまま対応）
+// 質問の頭に朱の「問」、答えの頭に線だけの「答」の印をつける
+import SectionHeading from './SectionHeading.astro';
+import Phrases from './Phrases.astro';
+import { faq } from '../data/site';
+---
+<section class="faq">
+  <div class="container">
+    <SectionHeading en="Q&A" ja="よくあるご質問" />
+    <div class="faq__list">
+      {faq.map((item) => (
+        <details class="faq__item">
+          <summary class="faq__q">
+            <span class="faq__mark" aria-hidden="true">問</span>
+            <span class="faq__qtext">{item.q}</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__a">
+            <span class="faq__mark faq__mark--a" aria-hidden="true">答</span>
+            <p><Phrases text={item.a} /></p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
