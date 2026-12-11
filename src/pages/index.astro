@@ -128,8 +128,12 @@ import { shop, news, pickup } from '../data/site';
 
     document.querySelectorAll<HTMLButtonElement>('.pickup__arrow').forEach((btn) => {
       btn.addEventListener('click', () => {
+        // 今いる位置から1枚ぶん先を、送り先として毎回計算する（連打しても取りこぼさない）
+        window.clearTimeout(timer);
         normalize();
-        track.scrollBy({ left: Number(btn.dataset.dir) * cardW(), behavior: reduce ? 'auto' : 'smooth' });
+        const step = cardW();
+        const target = (Math.round(track.scrollLeft / step) + Number(btn.dataset.dir)) * step;
+        track.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
       });
     });
 
