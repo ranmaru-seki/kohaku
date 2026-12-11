@@ -133,7 +133,9 @@ import { shop, news, pickup } from '../data/site';
     wrap(); render();
 
     let last = performance.now();
-    const loop = (now: number) => {
+    // 時間はすべて performance.now() で測る（requestAnimationFrame の時刻とずれることがあるため）
+    const loop = () => {
+      const now = performance.now();
       const dt = Math.min(now - last, 50) / 1000;
       last = now;
       if (tween) {
