@@ -47,6 +47,9 @@ export const pickup = [
   { name: '珈琲ゼリー', note: '甘さ控えめのゼリーに、たっぷりのクリームを。', price: '¥650', src: '/images/pickup-jelly.webp' },
   { name: '自家製プリン', note: 'かためで、ほろ苦いカラメル。', price: '¥600', src: '/images/pickup-pudding.webp' },
   { name: '玉子サンド', note: 'ふわふわの厚焼き玉子を、トーストで挟んで。', price: '¥900', src: '/images/pickup-sando.webp' },
+  { name: 'モカ', note: '華やかな香りと、やさしい酸味。', price: '¥750', src: '/images/menu-coffee.webp' },
+  { name: 'ナポリタン', note: '太めの麺を、ケチャップでじっくり炒めて。', price: '¥1,000', src: '/images/menu-meal.webp' },
+  { name: 'ホットケーキ', note: '厚めに焼いて、バターとシロップを添えて。', price: '¥800', src: '/images/menu-sweets.webp' },
 ];
 
 export type MenuItem = { name: string; price: string; note?: string };

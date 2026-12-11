@@ -29,20 +29,32 @@ import { shop, news, pickup } from '../data/site';
     <div class="container">
       <SectionHeading en="MENU" ja="お品書き" />
     </div>
-    <!-- 写真は画面幅いっぱい。ホバー（SP は常時）で品名・説明・値段を表示 -->
-    <div class="pickup">
-      {pickup.map((item) => (
-        <a href="/menu/" class="pickup__card">
-          <Photo label={item.name} src={item.src} />
-          <div class="pickup__info">
-            <h3 class="pickup__name">{item.name}</h3>
-            <p class="pickup__note"><Phrases text={item.note} /></p>
-            <p class="pickup__price">{item.price}</p>
-          </div>
-        </a>
-      ))}
+    <!-- 写真の横スライダー。自動では動かさず、矢印・スワイプで送る。
+         前後に同じ並びの複製を置いて、端で巻き戻らずに無限ループさせる（複製は読み上げ・Tab 移動の対象外） -->
+    <div class="pickup" data-pickup data-count={pickup.length} role="region" aria-label="おすすめのお品書き">
+      <div class="pickup__track">
+        {[0, 1, 2].map((set) =>
+          pickup.map((item) => (
+            <a href="/menu/" class="pickup__card" aria-hidden={set !== 1 ? 'true' : undefined} tabindex={set !== 1 ? -1 : undefined}>
+              <Photo label={item.name} src={item.src} />
+              <div class="pickup__info">
+                <h3 class="pickup__name">{item.name}</h3>
+                <p class="pickup__note"><Phrases text={item.note} /></p>
+                <p class="pickup__price">{item.price}</p>
+              </div>
+            </a>
+          ))
+        )}
+      </div>
     </div>
-    <!-- ボタンの形をとらず、大きな文字と朱の線だけ。ホバーで線が伸びる -->
+    <div class="container pickup__nav">
+      <button type="button" class="pickup__arrow" data-dir="-1" aria-label="前のお品書きへ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12 H5 M11 6 L5 12 L11 18" /></svg>
+      </button>
+      <button type="button" class="pickup__arrow" data-dir="1" aria-label="次のお品書きへ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" /></svg>
+      </button>
+    </div>
     <div class="container section-more"><a href="/menu/" class="line-link">すべてのお品書き<span class="line-link__bar" aria-hidden="true"></span></a></div>
   </section>
 
@@ -84,3 +96,48 @@ import { shop, news, pickup } from '../data/site';
     <ShopInfo />
   </section>
 </BaseLayout>
+
+<script>
+  // お品書きスライダー：まん中の並びから始めて、端の複製に来たら同じ位置の本物へ瞬間移動する
+  const root = document.querySelector<HTMLElement>('[data-pickup]');
+  const track = root?.querySelector<HTMLElement>('.pickup__track');
+  if (root && track) {
+    const n = Number(root.dataset.count);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 1枚ぶんの送り幅（すき間も含める）
+    const cards = track.querySelectorAll<HTMLElement>('.pickup__card');
+    const cardW = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const setW = () => cardW() * n;
+    const jump = (left: number) => {
+      track.style.scrollSnapType = 'none';
+      track.scrollLeft = left;
+      requestAnimationFrame(() => { track.style.scrollSnapType = ''; });
+    };
+    const normalize = () => {
+      const w = setW();
+      if (track.scrollLeft < w * 0.5) jump(track.scrollLeft + w);
+      else if (track.scrollLeft > w * 1.5) jump(track.scrollLeft - w);
+    };
+    jump(setW());
+
+    let timer: number | undefined;
+    track.addEventListener('scroll', () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(normalize, 120);
+    }, { passive: true });
+
+    document.querySelectorAll<HTMLButtonElement>('.pickup__arrow').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        normalize();
+        track.scrollBy({ left: Number(btn.dataset.dir) * cardW(), behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+
+    let lastW = cardW();
+    window.addEventListener('resize', () => {
+      const idx = Math.round(track.scrollLeft / lastW) % n;
+      lastW = cardW();
+      jump(setW() + idx * lastW);
+    });
+  }
+</script>
