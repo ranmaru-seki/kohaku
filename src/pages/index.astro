@@ -37,7 +37,7 @@ import { shop, news, pickup } from '../data/site';
         {[0, 1, 2].map((set) =>
           pickup.map((item) => (
             <a href="/menu/" class="pickup__card" aria-hidden={set !== 1 ? 'true' : undefined} tabindex={set !== 1 ? -1 : undefined}>
-              <Photo label={item.name} src={item.src} />
+              <Photo label={item.name} src={item.src} eager />
               <div class="pickup__info">
                 <h3 class="pickup__name">{item.name}</h3>
                 <p class="pickup__note"><Phrases text={item.note} /></p>
