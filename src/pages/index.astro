@@ -36,14 +36,14 @@ import { shop, news, pickup } from '../data/site';
         <div class="pickup__rail">
         {[0, 1, 2].map((set) =>
           pickup.map((item) => (
-            <a href="/menu/" class="pickup__card" aria-hidden={set !== 1 ? 'true' : undefined} tabindex={set !== 1 ? -1 : undefined}>
+            <div class="pickup__card" aria-hidden={set !== 1 ? 'true' : undefined}>
               <Photo label={item.name} src={item.src} eager />
               <div class="pickup__info">
                 <h3 class="pickup__name">{item.name}</h3>
                 <p class="pickup__note"><Phrases text={item.note} /></p>
                 <p class="pickup__price">{item.price}</p>
               </div>
-            </a>
+            </div>
           ))
         )}
         </div>
@@ -121,7 +121,6 @@ import { shop, news, pickup } from '../data/site';
     let x = setW();             // 左へずらす量
     let visible = false;
     let hovering = false;       // マウスが乗っている → ゆっくりにする
-    let focused = false;        // キーボードで写真を選んでいる → 止める
     let dragging = false;
     let rate = 1;               // 今の速さの倍率。目標の倍率へなめらかに近づける
     let pausedUntil = 0;
@@ -146,7 +145,7 @@ import { shop, news, pickup } from '../data/site';
         const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         x = tween.from + (tween.to - tween.from) * e;
         if (t >= 1) tween = null;
-      } else if (!reduce && visible && !focused && !dragging && now >= pausedUntil && !document.hidden) {
+      } else if (!reduce && visible && !dragging && now >= pausedUntil && !document.hidden) {
         // 0.5秒ほどかけて、目標の速さへなめらかに近づける
         const goal = hovering ? HOVER_RATE : 1;
         rate += (goal - rate) * Math.min(1, dt * 6);
@@ -176,24 +175,15 @@ import { shop, news, pickup } from '../data/site';
     root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
     root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hovering = false; });
 
-    // キーボードで写真にフォーカスしたら止めて、その写真が見える位置へ
-    track.addEventListener('focusin', (e) => {
-      focused = true;
-      const card = (e.target as HTMLElement).closest<HTMLElement>('.pickup__card');
-      if (card) { tween = null; x = card.offsetLeft; wrap(); render(); }
-    });
-    track.addEventListener('focusout', () => { focused = false; });
-
     // スマホ・タブレット：指でなぞって動かす
-    let startX = 0, startPos = 0, moved = 0;
+    let startX = 0, startPos = 0;
     track.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse') return;
-      dragging = true; tween = null; startX = e.clientX; startPos = x; moved = 0;
+      dragging = true; tween = null; startX = e.clientX; startPos = x;
     });
     track.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      moved = e.clientX - startX;
-      x = startPos - moved;
+      x = startPos - (e.clientX - startX);
     });
     const endDrag = () => {
       if (!dragging) return;
@@ -202,8 +192,6 @@ import { shop, news, pickup } from '../data/site';
     };
     track.addEventListener('pointerup', endDrag);
     track.addEventListener('pointercancel', endDrag);
-    // なぞったあとの指の離しで、リンクに飛ばないようにする
-    track.addEventListener('click', (e) => { if (Math.abs(moved) > 8) { e.preventDefault(); moved = 0; } }, true);
 
     // 画面幅が変わったら、同じ写真の位置を保つ
     let lastStep = step();
