@@ -116,11 +116,14 @@ import { shop, news, pickup } from '../data/site';
     const SPEED = 27;           // 流れる速さ（px/秒）
     const PAUSE_ARROW = 5000;   // 矢印を押したあと止める時間
     const PAUSE_TOUCH = 3000;   // 指を離したあと止める時間
+    const HOVER_RATE = 0.25;    // マウスを乗せている間の速さ（通常の何倍か）
 
     let x = setW();             // 左へずらす量
     let visible = false;
-    let hovering = false;
+    let hovering = false;       // マウスが乗っている → ゆっくりにする
+    let focused = false;        // キーボードで写真を選んでいる → 止める
     let dragging = false;
+    let rate = 1;               // 今の速さの倍率。目標の倍率へなめらかに近づける
     let pausedUntil = 0;
     let tween: { from: number; to: number; start: number; dur: number } | null = null;
 
@@ -143,8 +146,11 @@ import { shop, news, pickup } from '../data/site';
         const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         x = tween.from + (tween.to - tween.from) * e;
         if (t >= 1) tween = null;
-      } else if (!reduce && visible && !hovering && !dragging && now >= pausedUntil && !document.hidden) {
-        x += SPEED * dt;
+      } else if (!reduce && visible && !focused && !dragging && now >= pausedUntil && !document.hidden) {
+        // 0.5秒ほどかけて、目標の速さへなめらかに近づける
+        const goal = hovering ? HOVER_RATE : 1;
+        rate += (goal - rate) * Math.min(1, dt * 6);
+        x += SPEED * rate * dt;
       }
       wrap(); render();
       requestAnimationFrame(loop);
@@ -166,17 +172,17 @@ import { shop, news, pickup } from '../data/site';
       });
     });
 
-    // マウスを乗せている間は止める（品名を読めるように）
+    // マウスを乗せている間はゆっくりにする（品名を読みやすく）
     root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
     root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hovering = false; });
 
     // キーボードで写真にフォーカスしたら止めて、その写真が見える位置へ
     track.addEventListener('focusin', (e) => {
-      hovering = true;
+      focused = true;
       const card = (e.target as HTMLElement).closest<HTMLElement>('.pickup__card');
       if (card) { tween = null; x = card.offsetLeft; wrap(); render(); }
     });
-    track.addEventListener('focusout', () => { hovering = false; });
+    track.addEventListener('focusout', () => { focused = false; });
 
     // スマホ・タブレット：指でなぞって動かす
     let startX = 0, startPos = 0, moved = 0;
