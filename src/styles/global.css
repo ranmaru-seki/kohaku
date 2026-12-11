@@ -118,9 +118,9 @@ ul, ol { padding: 0; list-style: none; }
 
 /* ---------- トップ：お品書き写真（ホバーで品名を表示） ---------- */
 .pickup { --card-w: calc(100vw / 4.4); }
-.pickup__track { display: flex; gap: 5px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
-.pickup__track::-webkit-scrollbar { display: none; }
-.pickup__card { flex: 0 0 var(--card-w); scroll-snap-align: start; position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; color: #fff; text-decoration: none; background: #2b2420; }
+.pickup__track { overflow: clip; touch-action: pan-y; }
+.pickup__rail { display: flex; gap: 5px; width: max-content; will-change: transform; }
+.pickup__card { flex: 0 0 var(--card-w); width: var(--card-w); position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; color: #fff; text-decoration: none; background: #2b2420; }
 .pickup__card:hover, .pickup__card:focus-visible { color: #fff; }
 .pickup__card:focus-visible { outline-offset: -4px; outline-color: #fff; }
 .pickup__card .photo { transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }

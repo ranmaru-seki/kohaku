@@ -29,10 +29,11 @@ import { shop, news, pickup } from '../data/site';
     <div class="container">
       <SectionHeading en="MENU" ja="お品書き" />
     </div>
-    <!-- 写真の横スライダー。自動では動かさず、矢印・スワイプで送る。
+    <!-- 写真の横スライダー。ゆっくり流れ続け、矢印・スワイプでも送れる。
          前後に同じ並びの複製を置いて、端で巻き戻らずに無限ループさせる（複製は読み上げ・Tab 移動の対象外） -->
     <div class="pickup" data-pickup data-count={pickup.length} role="region" aria-label="おすすめのお品書き">
       <div class="pickup__track">
+        <div class="pickup__rail">
         {[0, 1, 2].map((set) =>
           pickup.map((item) => (
             <a href="/menu/" class="pickup__card" aria-hidden={set !== 1 ? 'true' : undefined} tabindex={set !== 1 ? -1 : undefined}>
@@ -45,6 +46,7 @@ import { shop, news, pickup } from '../data/site';
             </a>
           ))
         )}
+        </div>
       </div>
     </div>
     <div class="container pickup__nav">
@@ -98,79 +100,110 @@ import { shop, news, pickup } from '../data/site';
 </BaseLayout>
 
 <script>
-  // お品書きスライダー：まん中の並びから始めて、端の複製に来たら同じ位置の本物へ瞬間移動する
+  // お品書きスライダー
+  // ・同じ並びを3つ続けて置き、まん中の並びの範囲で位置を回すことで、端で巻き戻らずに流れ続ける
+  // ・scrollLeft ではなく transform で動かす（遅い動きでもカクつかない）
   const root = document.querySelector<HTMLElement>('[data-pickup]');
   const track = root?.querySelector<HTMLElement>('.pickup__track');
-  if (root && track) {
+  const rail = root?.querySelector<HTMLElement>('.pickup__rail');
+  if (root && track && rail) {
     const n = Number(root.dataset.count);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // 1枚ぶんの送り幅（すき間も含める）
-    const cards = track.querySelectorAll<HTMLElement>('.pickup__card');
-    const cardW = () => cards[1].offsetLeft - cards[0].offsetLeft;
-    const setW = () => cardW() * n;
-    const jump = (left: number) => {
-      track.style.scrollSnapType = 'none';
-      track.scrollLeft = left;
-      requestAnimationFrame(() => { track.style.scrollSnapType = ''; });
-    };
-    const normalize = () => {
-      const w = setW();
-      if (track.scrollLeft < w * 0.5) jump(track.scrollLeft + w);
-      else if (track.scrollLeft > w * 1.5) jump(track.scrollLeft - w);
-    };
-    jump(setW());
+    const cards = rail.querySelectorAll<HTMLElement>('.pickup__card');
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft; // 1枚ぶん（すき間込み）
+    const setW = () => step() * n;
 
-    let timer: number | undefined;
-    track.addEventListener('scroll', () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(normalize, 120);
-    }, { passive: true });
+    const SPEED = 27;           // 流れる速さ（px/秒）
+    const PAUSE_ARROW = 5000;   // 矢印を押したあと止める時間
+    const PAUSE_TOUCH = 3000;   // 指を離したあと止める時間
 
-    // dir 方向に1枚送る。送り先は今の位置から毎回計算する（連打しても取りこぼさない）
-    const go = (dir: number) => {
-      window.clearTimeout(timer);
-      normalize();
-      const step = cardW();
-      const target = (Math.round(track.scrollLeft / step) + dir) * step;
-      track.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
-    };
-
-    // 自動スライド：4秒ごとに1枚。マウスを乗せている間・フォーカス中・画面外・タブが裏のときは止める
-    const INTERVAL = 4000;
-    let auto: number | undefined;
-    let hovering = false;
+    let x = setW();             // 左へずらす量
     let visible = false;
-    const stopAuto = () => { window.clearInterval(auto); auto = undefined; };
-    const startAuto = () => {
-      stopAuto();
-      if (reduce || hovering || !visible || document.hidden) return;
-      auto = window.setInterval(() => go(1), INTERVAL);
-    };
+    let hovering = false;
+    let dragging = false;
+    let pausedUntil = 0;
+    let tween: { from: number; to: number; start: number; dur: number } | null = null;
 
+    const wrap = () => {
+      const w = setW();
+      while (x >= w * 2) { x -= w; if (tween) { tween.from -= w; tween.to -= w; } }
+      while (x < w) { x += w; if (tween) { tween.from += w; tween.to += w; } }
+    };
+    const render = () => { rail.style.transform = `translate3d(${-x}px, 0, 0)`; };
+    wrap(); render();
+
+    let last = performance.now();
+    const loop = (now: number) => {
+      const dt = Math.min(now - last, 50) / 1000;
+      last = now;
+      if (tween) {
+        const t = Math.min(1, (now - tween.start) / tween.dur);
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        x = tween.from + (tween.to - tween.from) * e;
+        if (t >= 1) tween = null;
+      } else if (!reduce && visible && !hovering && !dragging && now >= pausedUntil && !document.hidden) {
+        x += SPEED * dt;
+      }
+      wrap(); render();
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+
+    // 画面に入ったらすぐ流し始める
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(root);
+
+    // 矢印：1枚ぶん送ってから、しばらく止める
     document.querySelectorAll<HTMLButtonElement>('.pickup__arrow').forEach((btn) => {
       btn.addEventListener('click', () => {
-        go(Number(btn.dataset.dir));
-        startAuto(); // 押した直後から、また4秒数え直す
+        const s = step();
+        const base = tween ? tween.to : x;
+        const to = (Math.round(base / s) + Number(btn.dataset.dir)) * s;
+        if (reduce) { x = to; tween = null; }
+        else tween = { from: x, to, start: performance.now(), dur: 650 };
+        pausedUntil = performance.now() + PAUSE_ARROW;
       });
     });
 
-    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; stopAuto(); } });
-    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; startAuto(); } });
-    root.addEventListener('focusin', () => { hovering = true; stopAuto(); });
-    root.addEventListener('focusout', () => { hovering = false; startAuto(); });
-    track.addEventListener('touchstart', stopAuto, { passive: true });
-    track.addEventListener('touchend', () => startAuto(), { passive: true });
-    document.addEventListener('visibilitychange', () => startAuto());
-    new IntersectionObserver((entries) => {
-      visible = entries[0].isIntersecting;
-      startAuto();
-    }, { threshold: 0.3 }).observe(root);
+    // マウスを乗せている間は止める（品名を読めるように）
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hovering = false; });
 
-    let lastW = cardW();
+    // キーボードで写真にフォーカスしたら止めて、その写真が見える位置へ
+    track.addEventListener('focusin', (e) => {
+      hovering = true;
+      const card = (e.target as HTMLElement).closest<HTMLElement>('.pickup__card');
+      if (card) { tween = null; x = card.offsetLeft; wrap(); render(); }
+    });
+    track.addEventListener('focusout', () => { hovering = false; });
+
+    // スマホ・タブレット：指でなぞって動かす
+    let startX = 0, startPos = 0, moved = 0;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      dragging = true; tween = null; startX = e.clientX; startPos = x; moved = 0;
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      moved = e.clientX - startX;
+      x = startPos - moved;
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      pausedUntil = performance.now() + PAUSE_TOUCH;
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    // なぞったあとの指の離しで、リンクに飛ばないようにする
+    track.addEventListener('click', (e) => { if (Math.abs(moved) > 8) { e.preventDefault(); moved = 0; } }, true);
+
+    // 画面幅が変わったら、同じ写真の位置を保つ
+    let lastStep = step();
     window.addEventListener('resize', () => {
-      const idx = Math.round(track.scrollLeft / lastW) % n;
-      lastW = cardW();
-      jump(setW() + idx * lastW);
+      const s = step();
+      x = (x / lastStep) * s;
+      lastStep = s;
+      wrap(); render();
     });
   }
 </script>
