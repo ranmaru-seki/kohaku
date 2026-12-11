@@ -118,7 +118,7 @@ ul, ol { padding: 0; list-style: none; }
 
 /* ---------- トップ：お品書き写真（ホバーで品名を表示） ---------- */
 .pickup { --card-w: calc(100vw / 4.4); }
-.pickup__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.pickup__track { display: flex; gap: 5px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .pickup__track::-webkit-scrollbar { display: none; }
 .pickup__card { flex: 0 0 var(--card-w); scroll-snap-align: start; position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; color: #fff; text-decoration: none; background: #2b2420; }
 .pickup__card:hover, .pickup__card:focus-visible { color: #fff; }
@@ -138,7 +138,7 @@ ul, ol { padding: 0; list-style: none; }
 .pickup__card:hover .pickup__info, .pickup__card:focus-visible .pickup__info { opacity: 1; }
 .pickup__card:hover .pickup__note, .pickup__card:focus-visible .pickup__note { transform: none; }
 /* 矢印：細い線の丸ボタン。ホバーで朱に満ちる */
-.pickup__nav { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.pickup__nav { display: flex; justify-content: center; gap: 16px; margin-top: 28px; }
 .pickup__arrow { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background 0.3s, border-color 0.3s, color 0.3s; }
 .pickup__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .pickup__arrow:hover, .pickup__arrow:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -413,7 +413,6 @@ ul, ol { padding: 0; list-style: none; }
   .pickup__arrow { width: 46px; height: 46px; }
 }
 @media (hover: none) and (max-width: 599px) {
-  .pickup__track { gap: 2px; }
   .pickup__info { flex-direction: column; align-items: flex-start; gap: 0; padding: 10px 12px; }
   .pickup__name { font-size: 14px; letter-spacing: 0.08em; }
   .pickup__price { font-size: 15px; }

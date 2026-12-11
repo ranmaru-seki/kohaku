@@ -126,16 +126,45 @@ import { shop, news, pickup } from '../data/site';
       timer = window.setTimeout(normalize, 120);
     }, { passive: true });
 
+    // dir 方向に1枚送る。送り先は今の位置から毎回計算する（連打しても取りこぼさない）
+    const go = (dir: number) => {
+      window.clearTimeout(timer);
+      normalize();
+      const step = cardW();
+      const target = (Math.round(track.scrollLeft / step) + dir) * step;
+      track.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+    };
+
+    // 自動スライド：4秒ごとに1枚。マウスを乗せている間・フォーカス中・画面外・タブが裏のときは止める
+    const INTERVAL = 4000;
+    let auto: number | undefined;
+    let hovering = false;
+    let visible = false;
+    const stopAuto = () => { window.clearInterval(auto); auto = undefined; };
+    const startAuto = () => {
+      stopAuto();
+      if (reduce || hovering || !visible || document.hidden) return;
+      auto = window.setInterval(() => go(1), INTERVAL);
+    };
+
     document.querySelectorAll<HTMLButtonElement>('.pickup__arrow').forEach((btn) => {
       btn.addEventListener('click', () => {
-        // 今いる位置から1枚ぶん先を、送り先として毎回計算する（連打しても取りこぼさない）
-        window.clearTimeout(timer);
-        normalize();
-        const step = cardW();
-        const target = (Math.round(track.scrollLeft / step) + Number(btn.dataset.dir)) * step;
-        track.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+        go(Number(btn.dataset.dir));
+        startAuto(); // 押した直後から、また4秒数え直す
       });
     });
+
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; stopAuto(); } });
+    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; startAuto(); } });
+    root.addEventListener('focusin', () => { hovering = true; stopAuto(); });
+    root.addEventListener('focusout', () => { hovering = false; startAuto(); });
+    track.addEventListener('touchstart', stopAuto, { passive: true });
+    track.addEventListener('touchend', () => startAuto(), { passive: true });
+    document.addEventListener('visibilitychange', () => startAuto());
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      startAuto();
+    }, { threshold: 0.3 }).observe(root);
 
     let lastW = cardW();
     window.addEventListener('resize', () => {
