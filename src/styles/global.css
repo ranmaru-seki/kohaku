@@ -15,8 +15,10 @@
   --ink: #2a2522;
   --photo: #ddd6ca;
 
-  --font: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif;
-  --font-en: 'Cormorant Garamond', serif;
+  /* 書体：活版印刷の雰囲気。見出しは Zen Antique、本文は Zen Old Mincho、英字は IM Fell English */
+  --font: 'Zen Old Mincho', 'Hiragino Mincho ProN', serif;
+  --font-display: 'Zen Antique', 'Zen Old Mincho', 'Hiragino Mincho ProN', serif;
+  --font-en: 'IM Fell English', 'Times New Roman', serif;
   --container: 1280px;
   --gutter: 32px;
   --section: 112px;
@@ -433,3 +435,16 @@ ul, ol { padding: 0; list-style: none; }
   .pickup__name { font-size: 14px; letter-spacing: 0.08em; }
   .pickup__price { font-size: 15px; }
 }
+
+/* ---------- 書体の割り当て ----------
+   見出し・キャッチ・品名などは活字風の Zen Antique（太さは1種類なので 400 に固定して、太字の疑似表示を防ぐ） */
+.site-logo__name, .watermark, .hero__title, .heading__ja, .about__lead, .pickup__name, .line-link,
+.story__title, .page-hero__title, .menu-book__label, .menu-sec__title, .menu-tabs a,
+.ourway__title, .faq__q, .hillust__text {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+/* IM Fell English も太さは1種類 */
+.menu-row__price, .flow__year { font-weight: 400; }
+/* 琥珀について：本文を少し太く、色も濃く */
+.about__text { font-weight: 600; color: var(--text); }
